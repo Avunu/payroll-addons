@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Avunu LLC (avu.nu)
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html). -->
+<odoo>
+    <!-- Clocked hours per employee and week, for payroll. Clocked time
+         already excludes breaks: the app splits the clocked period around
+         a break. -->
+    <record id="hr_attendance_payroll_view_pivot" model="ir.ui.view">
+        <field name="name">hr.attendance.pivot.payroll</field>
+        <field name="model">hr.attendance</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <pivot string="Payroll Hours">
+                <field name="employee_id" type="row" />
+                <field name="check_in" type="col" interval="week" />
+                <field name="worked_hours" type="measure" widget="float_time" />
+            </pivot>
+        </field>
+    </record>
+
+    <record id="hr_attendance_payroll_view_list" model="ir.ui.view">
+        <field name="name">hr.attendance.list.payroll</field>
+        <field name="model">hr.attendance</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <list string="Payroll Hours" decoration-danger="not check_out">
+                <field name="employee_id" />
+                <field name="check_in" />
+                <field name="check_out" />
+                <field
+                    name="worked_hours"
+                    string="Worked Hours"
+                    widget="float_time"
+                    sum="Total"
+                />
+            </list>
+        </field>
+    </record>
+
+    <record id="hr_attendance_payroll_view_filter" model="ir.ui.view">
+        <field name="name">hr.attendance.search.payroll</field>
+        <field name="model">hr.attendance</field>
+        <field name="inherit_id" ref="hr_attendance.hr_attendance_view_filter" />
+        <field name="mode">primary</field>
+        <field name="arch" type="xml">
+            <filter name="check_in_filter" position="before">
+                <filter
+                    string="This Week"
+                    name="pay_this_week"
+                    domain="[('pay_period', '=', 'this_week')]"
+                />
+                <filter
+                    string="Last Week"
+                    name="pay_last_week"
+                    domain="[('pay_period', '=', 'last_week')]"
+                />
+                <filter
+                    string="Last 2 Weeks"
+                    name="pay_last_two_weeks"
+                    domain="[('pay_period', '=', 'last_two_weeks')]"
+                />
+                <filter
+                    string="Last Half-Month"
+                    name="pay_last_half_month"
+                    domain="[('pay_period', '=', 'last_half_month')]"
+                    help="The 1st to the 15th, or the 16th to the end of the month, whichever ended last"
+                />
+                <filter
+                    string="This Month"
+                    name="pay_this_month"
+                    domain="[('pay_period', '=', 'this_month')]"
+                />
+                <filter
+                    string="Last Month"
+                    name="pay_last_month"
+                    domain="[('pay_period', '=', 'last_month')]"
+                />
+                <separator />
+            </filter>
+        </field>
+    </record>
+
+    <record id="hr_attendance_payroll_action" model="ir.actions.act_window">
+        <field name="name">Payroll Hours</field>
+        <field name="res_model">hr.attendance</field>
+        <field name="view_mode">pivot,list</field>
+        <field name="search_view_id" ref="hr_attendance_payroll_view_filter" />
+        <field
+            name="view_ids"
+            eval="[
+                Command.clear(),
+                Command.create({'view_mode': 'pivot', 'view_id': ref('hr_attendance_payroll_view_pivot')}),
+                Command.create({'view_mode': 'list', 'view_id': ref('hr_attendance_payroll_view_list')}),
+            ]"
+        />
+        <field name="context">{"search_default_pay_last_week": 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">No clocked time in this period</p>
+            <p>
+                Pick the pay period in the filters. An employee still clocked
+                in counts no hours until they clock out: check the
+                <em>At Work</em> filter before running payroll.
+            </p>
+        </field>
+    </record>
+
+    <menuitem
+        id="menu_hr_attendance_payroll"
+        name="Payroll Hours"
+        parent="hr_attendance.menu_hr_attendance_root"
+        action="hr_attendance_payroll_action"
+        sequence="16"
+        groups="hr_attendance.group_hr_attendance_officer"
+    />
+</odoo>
