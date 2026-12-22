@@ -18,6 +18,7 @@ dependencies = [
     "odoo",
     "packaging",
     "odoo-addon-payroll_hours",
+    "odoo-addon-payroll_hours_timesheet",
     # <<< odoo-nix: install set <<<
 ]
 
@@ -46,6 +47,82 @@ constraint-dependencies = ["setuptools<81"]
 # >>> odoo-nix: module sources (managed) >>>
     odoo = { path = "../.odoo-nix/odoo" }
     "odoo-addon-payroll_hours" = { path = "../payroll_hours", editable = true }
+    "odoo-addon-payroll_hours_timesheet" = { path = "../payroll_hours_timesheet", editable = true }
+    "odoo-addon-project_administrator_restricted_visibility" = { path = "../.odoo-nix/modules/project/project_administrator_restricted_visibility" }
+    "odoo-addon-project_budget" = { path = "../.odoo-nix/modules/project/project_budget" }
+    "odoo-addon-project_crm_postsale_automation" = { path = "../.odoo-nix/modules/project/project_crm_postsale_automation" }
+    "odoo-addon-project_department" = { path = "../.odoo-nix/modules/project/project_department" }
+    "odoo-addon-project_forecast_line" = { path = "../.odoo-nix/modules/project/project_forecast_line" }
+    "odoo-addon-project_group" = { path = "../.odoo-nix/modules/project/project_group" }
+    "odoo-addon-project_group_hr_timesheet" = { path = "../.odoo-nix/modules/project/project_group_hr_timesheet" }
+    "odoo-addon-project_hr" = { path = "../.odoo-nix/modules/project/project_hr" }
+    "odoo-addon-project_kanban_form_direct_access" = { path = "../.odoo-nix/modules/project/project_kanban_form_direct_access" }
+    "odoo-addon-project_key" = { path = "../.odoo-nix/modules/project/project_key" }
+    "odoo-addon-project_merge" = { path = "../.odoo-nix/modules/project/project_merge" }
+    "odoo-addon-project_milestone_status" = { path = "../.odoo-nix/modules/project/project_milestone_status" }
+    "odoo-addon-project_multi_department" = { path = "../.odoo-nix/modules/project/project_multi_department" }
+    "odoo-addon-project_no_portal" = { path = "../.odoo-nix/modules/project/project_no_portal" }
+    "odoo-addon-project_parent" = { path = "../.odoo-nix/modules/project/project_parent" }
+    "odoo-addon-project_parent_task_filter" = { path = "../.odoo-nix/modules/project/project_parent_task_filter" }
+    "odoo-addon-project_pivot" = { path = "../.odoo-nix/modules/project/project_pivot" }
+    "odoo-addon-project_portal_properties" = { path = "../.odoo-nix/modules/project/project_portal_properties" }
+    "odoo-addon-project_portal_task_visibility" = { path = "../.odoo-nix/modules/project/project_portal_task_visibility" }
+    "odoo-addon-project_purchase_link" = { path = "../.odoo-nix/modules/project/project_purchase_link" }
+    "odoo-addon-project_reviewer" = { path = "../.odoo-nix/modules/project/project_reviewer" }
+    "odoo-addon-project_role" = { path = "../.odoo-nix/modules/project/project_role" }
+    "odoo-addon-project_sale_link" = { path = "../.odoo-nix/modules/project/project_sale_link" }
+    "odoo-addon-project_sequence" = { path = "../.odoo-nix/modules/project/project_sequence" }
+    "odoo-addon-project_share" = { path = "../.odoo-nix/modules/project/project_share" }
+    "odoo-addon-project_stage_extra_info" = { path = "../.odoo-nix/modules/project/project_stage_extra_info" }
+    "odoo-addon-project_stage_last_update_date" = { path = "../.odoo-nix/modules/project/project_stage_last_update_date" }
+    "odoo-addon-project_stakeholder" = { path = "../.odoo-nix/modules/project/project_stakeholder" }
+    "odoo-addon-project_status" = { path = "../.odoo-nix/modules/project/project_status" }
+    "odoo-addon-project_sub_manager" = { path = "../.odoo-nix/modules/project/project_sub_manager" }
+    "odoo-addon-project_tag_hierarchy" = { path = "../.odoo-nix/modules/project/project_tag_hierarchy" }
+    "odoo-addon-project_tag_multicompany" = { path = "../.odoo-nix/modules/project/project_tag_multicompany" }
+    "odoo-addon-project_tag_security" = { path = "../.odoo-nix/modules/project/project_tag_security" }
+    "odoo-addon-project_task_add_very_high" = { path = "../.odoo-nix/modules/project/project_task_add_very_high" }
+    "odoo-addon-project_task_ancestor" = { path = "../.odoo-nix/modules/project/project_task_ancestor" }
+    "odoo-addon-project_task_assign_to_me" = { path = "../.odoo-nix/modules/project/project_task_assign_to_me" }
+    "odoo-addon-project_task_code" = { path = "../.odoo-nix/modules/project/project_task_code" }
+    "odoo-addon-project_task_code_portal" = { path = "../.odoo-nix/modules/project/project_task_code_portal" }
+    "odoo-addon-project_task_create_date" = { path = "../.odoo-nix/modules/project/project_task_create_date" }
+    "odoo-addon-project_task_default_stage" = { path = "../.odoo-nix/modules/project/project_task_default_stage" }
+    "odoo-addon-project_task_default_user" = { path = "../.odoo-nix/modules/project/project_task_default_user" }
+    "odoo-addon-project_task_description_portal" = { path = "../.odoo-nix/modules/project/project_task_description_portal" }
+    "odoo-addon-project_task_description_template" = { path = "../.odoo-nix/modules/project/project_task_description_template" }
+    "odoo-addon-project_task_manual_progress" = { path = "../.odoo-nix/modules/project/project_task_manual_progress" }
+    "odoo-addon-project_task_material" = { path = "../.odoo-nix/modules/project/project_task_material" }
+    "odoo-addon-project_task_name_with_id" = { path = "../.odoo-nix/modules/project/project_task_name_with_id" }
+    "odoo-addon-project_task_note" = { path = "../.odoo-nix/modules/project/project_task_note" }
+    "odoo-addon-project_task_parent_completion_blocking" = { path = "../.odoo-nix/modules/project/project_task_parent_completion_blocking" }
+    "odoo-addon-project_task_parent_due_auto" = { path = "../.odoo-nix/modules/project/project_task_parent_due_auto" }
+    "odoo-addon-project_task_personal_stage_auto_fold" = { path = "../.odoo-nix/modules/project/project_task_personal_stage_auto_fold" }
+    "odoo-addon-project_task_pull_request" = { path = "../.odoo-nix/modules/project/project_task_pull_request" }
+    "odoo-addon-project_task_pull_request_state" = { path = "../.odoo-nix/modules/project/project_task_pull_request_state" }
+    "odoo-addon-project_task_recurring_activity" = { path = "../.odoo-nix/modules/project/project_task_recurring_activity" }
+    "odoo-addon-project_task_related" = { path = "../.odoo-nix/modules/project/project_task_related" }
+    "odoo-addon-project_task_stage_auto_state" = { path = "../.odoo-nix/modules/project/project_task_stage_auto_state" }
+    "odoo-addon-project_task_stage_change_restriction" = { path = "../.odoo-nix/modules/project/project_task_stage_change_restriction" }
+    "odoo-addon-project_task_stage_lock" = { path = "../.odoo-nix/modules/project/project_task_stage_lock" }
+    "odoo-addon-project_task_stage_mgmt" = { path = "../.odoo-nix/modules/project/project_task_stage_mgmt" }
+    "odoo-addon-project_task_stage_state" = { path = "../.odoo-nix/modules/project/project_task_stage_state" }
+    "odoo-addon-project_task_stock" = { path = "../.odoo-nix/modules/project/project_task_stock" }
+    "odoo-addon-project_task_stock_product_set" = { path = "../.odoo-nix/modules/project/project_task_stock_product_set" }
+    "odoo-addon-project_task_tag" = { path = "../.odoo-nix/modules/project/project_task_tag" }
+    "odoo-addon-project_template" = { path = "../.odoo-nix/modules/project/project_template" }
+    "odoo-addon-project_timeline" = { path = "../.odoo-nix/modules/project/project_timeline" }
+    "odoo-addon-project_timeline_hr_timesheet" = { path = "../.odoo-nix/modules/project/project_timeline_hr_timesheet" }
+    "odoo-addon-project_timesheet_time_control" = { path = "../.odoo-nix/modules/project/project_timesheet_time_control" }
+    "odoo-addon-project_type" = { path = "../.odoo-nix/modules/project/project_type" }
+    "odoo-addon-project_update_portal" = { path = "../.odoo-nix/modules/project/project_update_portal" }
+    "odoo-addon-project_version" = { path = "../.odoo-nix/modules/project/project_version" }
+    "odoo-addon-sale_project_copy_tasks" = { path = "../.odoo-nix/modules/project/sale_project_copy_tasks" }
+    "odoo-addon-sale_project_reimbursement_cost" = { path = "../.odoo-nix/modules/project/sale_project_reimbursement_cost" }
+    "odoo-addon-sale_project_task_description_template" = { path = "../.odoo-nix/modules/project/sale_project_task_description_template" }
+    "odoo-addon-sale_project_task_recurrency" = { path = "../.odoo-nix/modules/project/sale_project_task_recurrency" }
+    "odoo-addon-sale_project_task_selection" = { path = "../.odoo-nix/modules/project/sale_project_task_selection" }
+    "odoo-addon-website_project_task_code" = { path = "../.odoo-nix/modules/project/website_project_task_code" }
 # <<< odoo-nix: module sources <<<
 
 [build-system]

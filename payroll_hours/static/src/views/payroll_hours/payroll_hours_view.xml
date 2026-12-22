@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 Avunu LLC (avu.nu)
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html). -->
+<templates xml:space="preserve">
+    <!-- No cog menu: its Export All reads a list view's model. -->
+    <t t-name="payroll_hours.PayrollHoursView">
+        <div t-att-class="props.className" t-ref="root">
+            <Layout display="props.display" className="'o_payroll_hours'">
+                <t t-set-slot="layout-actions">
+                    <SearchBar toggler="searchBarToggler" />
+                </t>
+                <t t-set-slot="control-panel-navigation-additional">
+                    <t
+                        t-component="searchBarToggler.component"
+                        t-props="searchBarToggler.props"
+                    />
+                </t>
+                <div class="d-flex flex-wrap gap-1 px-3 py-2 d-print-none">
+                    <div class="btn-group" role="group" aria-label="Group by">
+                        <button
+                            t-foreach="groupings"
+                            t-as="grouping"
+                            t-key="grouping.id"
+                            type="button"
+                            class="btn btn-secondary"
+                            t-att-class="{active: state.groupBy === grouping.id}"
+                            t-att-aria-pressed="state.groupBy === grouping.id ? 'true' : 'false'"
+                            t-att-data-group-by="grouping.id"
+                            t-on-click="() => this.setGroupBy(grouping.id)"
+                            t-esc="grouping.label"
+                        />
+                    </div>
+                    <button
+                        type="button"
+                        class="btn btn-secondary o_payroll_expand_all"
+                        t-on-click="expandAll"
+                    >Expand all</button>
+                    <button
+                        type="button"
+                        class="btn btn-secondary o_payroll_collapse_all"
+                        t-on-click="collapseAll"
+                    >Collapse all</button>
+                </div>
+                <t t-if="!state.data.rows.length">
+                    <t t-if="props.info.noContentHelp" t-call="web.ActionHelper">
+                        <t t-set="noContentHelp" t-value="props.info.noContentHelp" />
+                    </t>
+                    <t t-else="" t-call="web.NoContentHelper" />
+                </t>
+                <div t-else="" class="table-responsive">
+                    <table class="table table-sm table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th>Employee / Day</th>
+                                <th>Time</th>
+                                <th class="text-end">Clocked</th>
+                                <t t-if="state.data.has_entries">
+                                    <th class="text-end">On jobs</th>
+                                    <th class="text-end">Off jobs</th>
+                                </t>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr
+                                t-foreach="rows"
+                                t-as="item"
+                                t-key="item.row.key"
+                                t-att-class="rowClass(item)"
+                                t-att-data-key="item.row.key"
+                                t-on-click="() => this.onRowClick(item.row)"
+                            >
+                                <td t-attf-style="--payroll-depth: {{item.depth}}">
+                                    <div class="o_payroll_label">
+                                        <button
+                                            t-if="item.row.children.length"
+                                            type="button"
+                                            class="btn btn-link o_payroll_toggle"
+                                            t-att-aria-expanded="item.isOpen ? 'true' : 'false'"
+                                            t-att-aria-label="item.row.label"
+                                            t-on-click.stop="() => this.toggle(item.row)"
+                                        >
+                                            <i
+                                                class="fa fa-fw"
+                                                t-att-class="item.isOpen ? 'fa-caret-down' : 'fa-caret-right'"
+                                            />
+                                        </button>
+                                        <span t-else="" class="o_payroll_toggle" />
+                                        <i
+                                            t-if="icon(item.row)"
+                                            class="fa fa-fw me-1"
+                                            t-att-class="icon(item.row)"
+                                            aria-hidden="true"
+                                        />
+                                        <button
+                                            t-if="item.row.res_id"
+                                            type="button"
+                                            class="btn btn-link o_payroll_open"
+                                            t-on-click.stop="() => this.openRecord(item.row)"
+                                            t-esc="item.row.label"
+                                        />
+                                        <span t-else="" t-esc="item.row.label" />
+                                        <span
+                                            t-foreach="flags(item.row)"
+                                            t-as="flag"
+                                            t-key="flag.id"
+                                            class="badge ms-2"
+                                            t-att-class="flag.className"
+                                            t-esc="flag.label"
+                                        />
+                                    </div>
+                                </td>
+                                <td class="o_payroll_time">
+                                    <t t-esc="times(item.row)" />
+                                    <span
+                                        t-if="item.row.hours !== false"
+                                        class="ms-2"
+                                        t-esc="'(' + hours(item.row.hours) + ')'"
+                                    />
+                                </td>
+                                <td
+                                    class="text-end o_payroll_clocked"
+                                    t-esc="hours(item.row.clocked_hours)"
+                                />
+                                <t t-if="state.data.has_entries">
+                                    <td
+                                        class="text-end"
+                                        t-esc="hours(item.row.job_hours)"
+                                    />
+                                    <td
+                                        class="text-end"
+                                        t-esc="hours(item.row.off_job_hours)"
+                                    />
+                                </t>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr class="fw-bold">
+                                <td colspan="2">Total</td>
+                                <td
+                                    class="text-end o_payroll_total"
+                                    t-esc="hours(state.data.total.clocked_hours)"
+                                />
+                                <t t-if="state.data.has_entries">
+                                    <td
+                                        class="text-end"
+                                        t-esc="hours(state.data.total.job_hours)"
+                                    />
+                                    <td
+                                        class="text-end"
+                                        t-esc="hours(state.data.total.off_job_hours)"
+                                    />
+                                </t>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </Layout>
+        </div>
+    </t>
+</templates>

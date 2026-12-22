@@ -3,7 +3,7 @@
 {
     "name": "Payroll Hours",
     "summary": "Attendances > Payroll Hours: each employee's clocked hours by week "
-    "and pay period, with the open periods flagged",
+    "and pay period, down to each day's clock-ins and breaks",
     "version": "18.0.1.0.0",
     "category": "Human Resources/Attendances",
     "author": "Avunu LLC",
@@ -13,5 +13,13 @@
     "data": [
         "views/hr_attendance_views.xml",
     ],
+    "assets": {
+        "web.assets_backend": [
+            "payroll_hours/static/src/views/payroll_hours/*",
+        ],
+        "web.assets_tests": [
+            "payroll_hours/static/tests/tours/*.js",
+        ],
+    },
     "installable": True,
 }

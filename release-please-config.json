@@ -75,6 +75,16 @@
         "payroll_hours/i18n_extra",
         "payroll_hours/static/description"
       ]
+    },
+    "payroll_hours_timesheet": {
+      "component": "payroll_hours_timesheet-18.0",
+      "exclude-paths": [
+        "payroll_hours_timesheet/tests",
+        "payroll_hours_timesheet/readme",
+        "payroll_hours_timesheet/i18n",
+        "payroll_hours_timesheet/i18n_extra",
+        "payroll_hours_timesheet/static/description"
+      ]
     }
   }
 }

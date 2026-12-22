@@ -22,6 +22,7 @@ allowed_scopes = [
   "docs",
   "main",
   "payroll_hours",
+  "payroll_hours_timesheet",
   "release",
   "tests",
 ]

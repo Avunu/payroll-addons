@@ -1,0 +1,37 @@
+// Copyright 2026 Avunu LLC (avu.nu)
+// License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
+
+.o_payroll_hours {
+    td,
+    th {
+        font-variant-numeric: tabular-nums;
+        vertical-align: middle;
+    }
+
+    .o_payroll_label {
+        display: flex;
+        align-items: center;
+        padding-inline-start: calc(var(--payroll-depth, 0) * 1.5rem);
+    }
+
+    .o_payroll_toggle {
+        flex: 0 0 1.75rem;
+        padding: 0;
+        color: inherit;
+    }
+
+    .o_payroll_open {
+        padding: 0;
+        color: inherit;
+        font-weight: inherit;
+        text-align: start;
+    }
+
+    .o_payroll_time {
+        white-space: nowrap;
+    }
+
+    .o_payroll_clickable {
+        cursor: pointer;
+    }
+}
