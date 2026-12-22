@@ -1680,7 +1680,7 @@ provides-extras = ["ldap"]
 
 [[package]]
 name = "odoo-addon-payroll-hours"
-version = "18.0.1.0.0"
+version = "18.0.1.0.0.1"
 source = { editable = "../payroll_hours" }
 dependencies = [
     { name = "odoo" },
@@ -1691,7 +1691,7 @@ requires-dist = [{ name = "odoo", specifier = "==18.0.*" }]
 
 [[package]]
 name = "odoo-addon-payroll-hours-timesheet"
-version = "18.0.1.0.0.dev1"
+version = "18.0.1.0.0"
 source = { editable = "../payroll_hours_timesheet" }
 dependencies = [
     { name = "odoo" },

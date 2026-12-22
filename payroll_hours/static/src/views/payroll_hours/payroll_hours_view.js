@@ -1,21 +1,21 @@
 // Copyright 2026 Avunu LLC (avu.nu)
 // License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
 
-import {Component, onWillStart, onWillUpdateProps, useRef, useState} from "@odoo/owl";
 import {_t} from "@web/core/l10n/translation";
 import {browser} from "@web/core/browser/browser";
+import {Component, onWillStart, onWillUpdateProps, useRef, useState} from "@odoo/owl";
 import {deserializeDateTime} from "@web/core/l10n/dates";
+import {formatFloatTime} from "@web/views/fields/formatters";
+import {FormViewDialog} from "@web/views/view_dialogs/form_view_dialog";
+import {KeepLast} from "@web/core/utils/concurrency";
+import {Layout} from "@web/search/layout";
+import {listView} from "@web/views/list/list_view";
 import {localization} from "@web/core/l10n/localization";
 import {registry} from "@web/core/registry";
-import {KeepLast} from "@web/core/utils/concurrency";
-import {useService} from "@web/core/utils/hooks";
-import {useSetupAction} from "@web/search/action_hook";
-import {Layout} from "@web/search/layout";
 import {SearchBar} from "@web/search/search_bar/search_bar";
 import {useSearchBarToggler} from "@web/search/search_bar/search_bar_toggler";
-import {formatFloatTime} from "@web/views/fields/formatters";
-import {listView} from "@web/views/list/list_view";
-import {FormViewDialog} from "@web/views/view_dialogs/form_view_dialog";
+import {useService} from "@web/core/utils/hooks";
+import {useSetupAction} from "@web/search/action_hook";
 
 const STORAGE_KEY = "payroll_hours.tree";
 
