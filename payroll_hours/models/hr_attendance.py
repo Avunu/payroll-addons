@@ -40,21 +40,39 @@ class HrAttendance(models.Model):
         if operator != "=" or value not in dict(PAY_PERIODS):
             raise NotImplementedError(f"pay_period {operator} {value!r}")
         start, end = self._pay_period_dates(value)
-        tz = pytz.timezone(self.env.context.get("tz") or self.env.user.tz or "UTC")
+        return [
+            ("check_in", ">=", self._payroll_day_start(start)),
+            ("check_in", "<", self._payroll_day_start(end)),
+        ]
 
-        def to_utc(day):
-            local = tz.localize(datetime.combine(day, time.min))
-            return local.astimezone(pytz.UTC).replace(tzinfo=None)
+    @api.model
+    def _payroll_tz(self):
+        """The time zone payroll days are in: the user's."""
+        return pytz.timezone(self.env.context.get("tz") or self.env.user.tz or "UTC")
 
-        return [("check_in", ">=", to_utc(start)), ("check_in", "<", to_utc(end))]
+    @api.model
+    def _payroll_day_start(self, day):
+        """The local midnight a day starts at, in naive UTC as Odoo stores it."""
+        local = self._payroll_tz().localize(datetime.combine(day, time.min))
+        return local.astimezone(pytz.UTC).replace(tzinfo=None)
+
+    @api.model
+    def _payroll_day(self, moment):
+        """The local date of a naive UTC datetime."""
+        return pytz.UTC.localize(moment).astimezone(self._payroll_tz()).date()
+
+    @api.model
+    def _payroll_week(self, day):
+        """The first day of the week a day is in, by the user's language."""
+        # week_start is "1" for Monday through "7" for Sunday.
+        first_weekday = int(get_lang(self.env).week_start) - 1
+        return day - timedelta(days=(day.weekday() - first_weekday) % 7)
 
     @api.model
     def _pay_period_dates(self, period):
         """The period's first day and the day after its last, local dates."""
         today = fields.Date.context_today(self)
-        # week_start is "1" for Monday through "7" for Sunday.
-        first_weekday = int(get_lang(self.env).week_start) - 1
-        week = today - timedelta(days=(today.weekday() - first_weekday) % 7)
+        week = self._payroll_week(today)
         month = today.replace(day=1)
         if period == "this_week":
             return week, week + timedelta(days=7)
