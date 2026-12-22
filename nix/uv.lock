@@ -1680,7 +1680,7 @@ provides-extras = ["ldap"]
 
 [[package]]
 name = "odoo-addon-payroll-hours"
-version = "18.0.1.0.0.1"
+version = "18.0.1.0.0.2"
 source = { editable = "../payroll_hours" }
 dependencies = [
     { name = "odoo" },
