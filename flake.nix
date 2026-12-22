@@ -12,10 +12,10 @@
       url = "github:OCA/OCB/18.0";
       flake = false;
     };
-    # oca-queue = {
-    #   url = "github:OCA/queue/18.0";
-    #   flake = false;
-    # };
+    oca-project = {
+      url = "github:OCA/project/18.0";
+      flake = false;
+    };
     # >>> odoo-nix: inputs (managed) >>>
     odoo-nix.url = "github:Avunu/odoo-nix/release";
     standards-profile = {
@@ -60,7 +60,10 @@
               addons.enable = true;
               coreSource = inputs.ocb;
               externalSources = [
-                # { name = "queue"; src = inputs.oca-queue; }
+                {
+                  name = "project";
+                  src = inputs.oca-project;
+                }
               ];
             };
           };

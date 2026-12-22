@@ -434,6 +434,23 @@
         "type": "github"
       }
     },
+    "oca-project": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797846425,
+        "narHash": "sha256-9Q7Jz0jN++UVc6famMH0SKZCTm85GDhRJ5NXkrM6oYY=",
+        "owner": "OCA",
+        "repo": "project",
+        "rev": "cadefcca1f92584017eed24cfd3257144c6ec8a5",
+        "type": "github"
+      },
+      "original": {
+        "owner": "OCA",
+        "ref": "18.0",
+        "repo": "project",
+        "type": "github"
+      }
+    },
     "ocb": {
       "flake": false,
       "locked": {
@@ -666,6 +683,7 @@
           "odoo-nix",
           "nixpkgs"
         ],
+        "oca-project": "oca-project",
         "ocb": "ocb",
         "odoo-nix": "odoo-nix",
         "standards-profile": "standards-profile"

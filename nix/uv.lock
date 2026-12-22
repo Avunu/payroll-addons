@@ -1690,6 +1690,34 @@ dependencies = [
 requires-dist = [{ name = "odoo", specifier = "==18.0.*" }]
 
 [[package]]
+name = "odoo-addon-payroll-hours-timesheet"
+version = "18.0.1.0.0.dev1"
+source = { editable = "../payroll_hours_timesheet" }
+dependencies = [
+    { name = "odoo" },
+    { name = "odoo-addon-payroll-hours" },
+    { name = "odoo-addon-project-timesheet-time-control" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "odoo", specifier = "==18.0.*" },
+    { name = "odoo-addon-payroll-hours", specifier = "==18.0.*" },
+    { name = "odoo-addon-project-timesheet-time-control", specifier = "==18.0.*" },
+]
+
+[[package]]
+name = "odoo-addon-project-timesheet-time-control"
+version = "18.0.1.0.7.5"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "odoo" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/4d/3c/acc67cb068999b2c6243746ed7501d33639f1d9cb2d233fc91459961d6ce/odoo_addon_project_timesheet_time_control-18.0.1.0.7.5-py3-none-any.whl", hash = "sha256:e6d2af730de66e1c11f9575f07503277351fc16de5aba9b82bd4397c392271d9", size = 169005, upload-time = "2026-12-15T04:05:12.564Z" },
+]
+
+[[package]]
 name = "ofxparse"
 version = "0.21"
 source = { registry = "https://pypi.org/simple" }
@@ -1737,6 +1765,7 @@ source = { virtual = "." }
 dependencies = [
     { name = "odoo" },
     { name = "odoo-addon-payroll-hours" },
+    { name = "odoo-addon-payroll-hours-timesheet" },
     { name = "packaging" },
 ]
 
@@ -1752,6 +1781,7 @@ dev = [
 requires-dist = [
     { name = "odoo", directory = "../.odoo-nix/odoo" },
     { name = "odoo-addon-payroll-hours", editable = "../payroll_hours" },
+    { name = "odoo-addon-payroll-hours-timesheet", editable = "../payroll_hours_timesheet" },
     { name = "packaging" },
 ]
 
