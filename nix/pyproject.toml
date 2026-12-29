@@ -148,3 +148,7 @@ packages = []
 [tool.odoo-nix]
 schema = 1
 profile = "github:Avunu/odoo-standards-profile/release"
+
+[tool.odoo-nix.readme]
+title = "Avunu payroll addons"
+tagline = "Clocked hours and job time by pay period in Odoo Attendances"
