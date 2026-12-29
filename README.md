@@ -28,7 +28,7 @@ These addons add a **Payroll Hours** report to Odoo's Attendances app, for check
 
 `payroll_hours`
 
-**Attendances › Payroll Hours** totals each employee's clocked hours, for payroll, and
+**Attendances › Payroll Hours** totals each employee's clocked hours for payroll, and
 opens down to what happened in them. The menu is for Attendances officers, who see the
 employees they manage.
 
